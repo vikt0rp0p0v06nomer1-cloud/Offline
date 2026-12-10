@@ -27,18 +27,16 @@ The capture contains 57 HEAD requests to `s3.eponesh.com` with HTTP 200. They de
 | Weapons separated 2 | 4,265,300 B |
 | Weapons separated 3 | 4,895,873 B |
 | Weapons separated 4 | 5,557,645 B |
-| Weapons separated 5 | 5,190,? B |
-| Weapons separated 6 | 2,? B |
-| Weapons separated 7 | 2,? B |
-| Weapons separated 8 | 3,? B |
-| Weapons separated 9 | 2,? B |
-| Weapons separated 10 | 1,? B |
-| Weapons separated 11 | 3,? B |
-| Weapons separated 12 | 3,? B |
+| Weapons separated 5 | 5,185,695 B |
+| Weapons separated 6 | 2,732,926 B |
+| Weapons separated 7 | 2,292,420 B |
+| Weapons separated 8 | 3,131,521 B |
+| Weapons separated 9 | 2,289,125 B |
+| Weapons separated 10 | 1,277,749 B |
+| Weapons separated 11 | 3,354,371 B |
+| Weapons separated 12 | 3,566,770 B |
 | Vehicles bundle | 7,932,716 B |
-| Scene: Archipelago Revisited | 20,? B |
-
-> Note: use the exact values in the HAR when building a download manifest. The table above is a high-level summary; the capture's HEAD responses are the authoritative metadata.
+| Scene: Archipelago Revisited | 20,207,994 B |
 
 ## Important limitation
 
