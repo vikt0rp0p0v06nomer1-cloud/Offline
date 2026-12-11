@@ -76,3 +76,21 @@ No Android APK has been built. No Unity AssetBundle payloads have been obtained 
 - В сериализованных файлах встречаются Unity-типы и поля, связанные с Material, Mesh, MeshRenderer, Terrain, TerrainData, TerrainCollider и NavMeshData.
 
 Распаковка UnityFS подтверждена. Однако полноценный разбор таблиц объектов, связей, геометрии, текстур и иерархии сцены ещё не выполнен; упоминания типов в сериализованных данных сами по себе не означают, что модели или текстуры уже извлечены. Следующий этап — разобрать SerializedFile metadata/object table и сопоставить PPtr-ссылки между CAB-файлами.
+
+
+## Повторный разбор HAR: Addressables catalog.bin (2026-12-11)
+
+В загруженном `yandex.ru.har` найдены и извлечены полные тела ответов:
+- `StreamingAssets/aa/catalog.bin`: 37,829 байт; SHA-256 `81c6154a2bdb708b3594a8cd089ae5ad847a58149af2cf85c41ab11d4a3cc3bc`.
+- `StreamingAssets/aa/catalog.hash`: 32 байта.
+
+В бинарном каталоге читаются записи Addressables и имена ресурсов. Извлечён инвентарь из 69 полных bundle-имён:
+- 39 сцен;
+- 12 пакетов Weapons Separated;
+- остальные 18 записей включают менеджеры, Unity built-in assets, MonoScripts, транспорт и определения модификаций.
+
+Сцены, обнаруженные в каталоге: Archipelago Revisited, ArchipelagoZero, Austere Moor, Baneburg, Bayfortress, Border Highway, Bunker, Cargo Swing On, Castle Island, Desert Sea, Echo Base, Exclusion Zone, Factory, Farmers Village, Fort9, Foy, Front9, Green, Hinterland, Holidays, Kingsland, Marge, Mars, Mountain Plato, Neo Babel, Night City, Shanghai, Ocean, Poolrooms, Rigel Falls, Slums, Street Sweeper, Tunnel, Volgodon, Well, Wildcat, Wooded Hills, Wooded Hills Snow, WW2.
+
+HAR содержит 57 HEAD-запросов, относящихся к 17 уникальным S3 bundle URL. По ним известны Content-Length, ETag и Last-Modified; суммарный размер этих 17 уникальных пакетов — 90,067,289 байт. В HAR нет GET-тел этих S3-пакетов: для них записаны только HEAD-ответы. Поэтому каталог и метаданные позволяют составить точную карту ресурсов, но не означают, что все 69 пакетов скачаны.
+
+Для повторного использования собран архив `har_catalog_audit.zip` с исходными байтами `catalog.bin`, `catalog.hash`, JSON-манифестом и списком bundle-имён. Это артефакт анализа, не APK и не реализация загрузчика.
