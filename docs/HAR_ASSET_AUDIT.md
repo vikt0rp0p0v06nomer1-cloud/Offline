@@ -58,3 +58,21 @@ Do not use “Clear site data” unless local game progress is expendable; it ma
 ## Porting status
 
 No Android APK has been built. No Unity AssetBundle payloads have been obtained from this HAR. The next engineering gate is acquiring the actual bundle payloads and then checking whether the client can initialize and play without its remote services.
+
+## Архив карты: фактическая проверка payload (2026-12-11)
+
+Получен и проверен файл `defaultlocalgroup_scenes_assets_game_scenes_archipelago_revisited.unity_61484dca9a6fea03f7e4399b4517fb71.bundle`.
+
+- Размер: 20,207,994 байта (совпадает с Content-Length из HAR).
+- SHA-256: `c352c22b6f204520f0b67f0ba444086d4bec8459111286efeaefa480d4b9bf22`.
+- Заголовок: `UnityFS`, format version 8, player version `5.x.x`, Unity version `6000.2.12f1`.
+- Block-info: 285 блоков; все блоки успешно распакованы LZ4.
+- Размер распакованных блоков: 37,296,708 байт.
+- В архиве три записи:
+  - `CAB-7a12aef59d56d0748c28277be3178562.sharedAssets` — 28,979,220 байт;
+  - `CAB-7a12aef59d56d0748c28277be3178562.resource` — 2,897,184 байта;
+  - `CAB-7a12aef59d56d0748c28277be3178562` — 5,420,304 байта.
+- В resource-файле обнаружен MP4-контейнер с AAC-аудиопотоком длительностью около 115.96 секунды (проверено ffprobe).
+- В сериализованных файлах встречаются Unity-типы и поля, связанные с Material, Mesh, MeshRenderer, Terrain, TerrainData, TerrainCollider и NavMeshData.
+
+Распаковка UnityFS подтверждена. Однако полноценный разбор таблиц объектов, связей, геометрии, текстур и иерархии сцены ещё не выполнен; упоминания типов в сериализованных данных сами по себе не означают, что модели или текстуры уже извлечены. Следующий этап — разобрать SerializedFile metadata/object table и сопоставить PPtr-ссылки между CAB-файлами.
