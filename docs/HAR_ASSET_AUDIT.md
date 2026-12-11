@@ -94,3 +94,23 @@ No Android APK has been built. No Unity AssetBundle payloads have been obtained 
 HAR содержит 57 HEAD-запросов, относящихся к 17 уникальным S3 bundle URL. По ним известны Content-Length, ETag и Last-Modified; суммарный размер этих 17 уникальных пакетов — 90,067,289 байт. В HAR нет GET-тел этих S3-пакетов: для них записаны только HEAD-ответы. Поэтому каталог и метаданные позволяют составить точную карту ресурсов, но не означают, что все 69 пакетов скачаны.
 
 Для повторного использования собран архив `har_catalog_audit.zip` с исходными байтами `catalog.bin`, `catalog.hash`, JSON-манифестом и списком bundle-имён. Это артефакт анализа, не APK и не реализация загрузчика.
+
+
+## Декодирование бинарного Addressables catalog.bin (2026-12-11)
+
+Каталог успешно прочитан как Unity Addressables binary catalog v2 (magic `0x0de38942`). Разбор выполнен по структуре бинарного каталога; извлечены таблицы адресов, resource locations, провайдеры и `AssetBundleRequestOptions`.
+
+Результаты:
+- Locator ID: `AddressablesMainContentCatalog`.
+- Build result hash: `6a9388e80a07c9d9a2387650f5d64599`.
+- 209 пар key/location.
+- 140 уникальных location-объектов с учётом зависимостей.
+- 71 уникальный AssetBundle URL.
+- Сумма `m_BundleSize` по всем 71 bundle: 1,424,725,705 байт (около 1.33 GiB). Это сумма заявленных размеров каталога, а не объём уже скачанных файлов.
+- 39 Addressables-сцен; у каждой сцены в каталоге прослеживаются зависимости на её scene bundle, Unity built-in assets и MonoScripts.
+- Категории 71 bundle: 39 сцен, 12 Weapons Separated, 16 mod definitions, 1 managers, 1 vehicles, 1 Unity built-in assets, 1 MonoScripts.
+- Для 17 URL, на которые HAR записал HEAD, `m_BundleSize` из каталога точно совпал с HTTP `Content-Length`.
+
+Для каждого AssetBundle извлечены internal URL, имя, hash, CRC32, размер и связи. Для адресуемых ресурсов извлечены ключ, provider, тип объекта и зависимости. Полный результат лежит в `har_catalog_audit.zip` (decoded_catalog.json, bundle inventory, scene dependency CSV, оригинальные catalog.bin/catalog.hash).
+
+Ограничения: HAR содержит только HEAD-ответы для S3 AssetBundle URL, а не тела этих 71 bundle. Следовательно, мы теперь знаем точный список, размеры, контрольные значения и зависимости, но фактически загружен и распакован пока только bundle карты Archipelago Revisited. Остальные bundle ещё требуется получить отдельными GET-запросами.
