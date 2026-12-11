@@ -114,3 +114,19 @@ HAR содержит 57 HEAD-запросов, относящихся к 17 ун
 Для каждого AssetBundle извлечены internal URL, имя, hash, CRC32, размер и связи. Для адресуемых ресурсов извлечены ключ, provider, тип объекта и зависимости. Полный результат лежит в `har_catalog_audit.zip` (decoded_catalog.json, bundle inventory, scene dependency CSV, оригинальные catalog.bin/catalog.hash).
 
 Ограничения: HAR содержит только HEAD-ответы для S3 AssetBundle URL, а не тела этих 71 bundle. Следовательно, мы теперь знаем точный список, размеры, контрольные значения и зависимости, но фактически загружен и распакован пока только bundle карты Archipelago Revisited. Остальные bundle ещё требуется получить отдельными GET-запросами.
+
+
+## Managers prefab bundle: проверка и распаковка (2026-12-11)
+
+Получен файл `defaultlocalgroup_assets_assets_game_originalgame_prefabinstance__managers.prefab_a716315e7e2be4121a20445594a22ee5.bundle`.
+
+- Размер: 14,124,737 байт; совпадает с Content-Length из HAR.
+- SHA-256: `f6ee0011dc263f9d529506388706657b21ae6310ab326743f3c38f9119d5adee`.
+- UnityFS format v8, Unity revision `6000.2.12f1`, flags `0x243`.
+- 216 LZ4-блоков успешно распакованы без ошибок; распакованный payload — 28,216,699 байт.
+- Две записи: CAB — 24,442,540 байт; resource — 3,774,159 байт.
+- В CAB найдены сериализованные поля/типы и идентификаторы, связанные с оружием, игроком, транспортом, игровыми режимами, командами, точками появления, флагами, камерами, звуком и мобильным UI.
+- Среди конкретных идентификаторов: `playerPrefab`, `ingameUiPrefab`, `mobileInputCanvas`, `_weaponCollections`, `_vehiclesContentAddress`, `gameModePrefab`, `spawnGroup`, `flagUIContainer`, `weaponEntryPrefab`, `minimapSpawnPointPrefab`, `thirdPersonCamera`, `playerManualRespawnDelay`.
+- Создан архив `managers_bundle_extracted.zip` с CAB, resource, JSON-манифестом и списком 578 релевантных строковых идентификаторов.
+
+Важно: это успешная распаковка UnityFS и инвентаризация строк/полей, но не полное декодирование таблицы SerializedFile, MonoBehaviour script GUID, иерархии prefab и PPtr-ссылок. Идентификаторы показывают, какие подсистемы представлены в сериализованных данных, но сами по себе ещё не доказывают готовность извлечённых prefab к запуску.
